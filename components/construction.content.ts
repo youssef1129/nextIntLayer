@@ -23,8 +23,8 @@ const constructionContent = {
       }),
     },
     news: t({
-      en: "News",
-      fr: "Nouveautés",
+      en: "Our news here",
+      fr: "Nos nouveautés ici",
     }),
     mascot: t({
       en: "/assets/MascotteEN.png",

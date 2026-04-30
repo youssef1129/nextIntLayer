@@ -5,6 +5,18 @@ import Image from 'next/image';
 import { useIntlayer, useLocale } from 'next-intlayer';
 import { Locales } from 'intlayer';
 
+const NavIcon = ({ children, active = false, badge = false }: { children: React.ReactNode, active?: boolean, badge?: boolean }) => (
+    <div className={`
+        relative flex items-center justify-center w-10 h-10 rounded-xl transition-all duration-200 cursor-pointer group
+        ${active ? 'bg-[#363058] text-white' : 'text-[#a199d2] hover:bg-[#272149] hover:text-white'}
+    `}>
+        {children}
+        {badge && (
+            <span className="absolute top-2 right-2 w-2 h-2 bg-[#ff5c5c] rounded-full border border-[#1e1b3a]" />
+        )}
+    </div>
+);
+
 const Sidebar = () => {
     const content = useIntlayer('sidebar');
     const { locale, setLocale } = useLocale();
@@ -24,18 +36,6 @@ const Sidebar = () => {
         document.addEventListener('mousedown', handleClickOutside);
         return () => document.removeEventListener('mousedown', handleClickOutside);
     }, []);
-
-    const NavIcon = ({ children, active = false, badge = false }: { children: React.ReactNode, active?: boolean, badge?: boolean }) => (
-        <div className={`
-            relative flex items-center justify-center w-10 h-10 rounded-xl transition-all duration-200 cursor-pointer group
-            ${active ? 'bg-[#363058] text-white' : 'text-[#a199d2] hover:bg-[#272149] hover:text-white'}
-        `}>
-            {children}
-            {badge && (
-                <span className="absolute top-2 right-2 w-2 h-2 bg-[#ff5c5c] rounded-full border border-[#1e1b3a]" />
-            )}
-        </div>
-    );
 
     return (
         <>

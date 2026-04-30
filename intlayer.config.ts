@@ -22,7 +22,7 @@ const config: IntlayerConfig = {
      * - "search-params": Use search params to define the locale (e.g., /dashboard/?locale=en, /dashboard/?locale=fr)
      * Default: "prefix-no-default"
      */
-    mode: "prefix-no-default",
+    mode: "prefix-all",
   },
   editor: {
     /**

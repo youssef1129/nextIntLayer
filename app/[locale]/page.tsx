@@ -24,10 +24,12 @@ export const generateMetadata = async ({
 const LinkComponent = () => {
     const content = useIntlayer("page");
     return (
-        <Link href="/coming-soon">{content.title}</Link>
+        <div className="flex justify-center items-center h-screen w-screen">
+            <Link href="/coming-soon">{content.title}</Link>
+        </div>
     );
 }
-const Page: NextPageIntlayer =  async ({ params }) => {
+const Page: NextPageIntlayer = async ({ params }) => {
     const { locale } = await params;
 
     return (
