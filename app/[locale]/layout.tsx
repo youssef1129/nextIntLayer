@@ -9,7 +9,7 @@ const LocaleLayout: NextLayoutIntlayer = async ({ children, params }) => {
     const { locale } = await params;
     return (
         <html lang={locale} dir={getHTMLTextDir(locale)}>
-            <body className={inter.className}>
+            <body className={inter.className + " min-h-screen"}>
                 <IntlayerClientProvider locale={locale}>
                     {children}
                 </IntlayerClientProvider>

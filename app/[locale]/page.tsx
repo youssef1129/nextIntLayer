@@ -1,25 +1,33 @@
-import type { FC } from "react";
-import { IntlayerClientProvider, type NextPageIntlayer } from "next-intlayer";
-import { IntlayerServerProvider, useIntlayer } from "next-intlayer/server";
+import Construction from "@/components/Construction";
+import {
+  getIntlayer,
+} from "intlayer";
+import type { Metadata } from "next";
+import {
+    IntlayerClientProvider,
+  NextPageIntlayer,
+  type LocalPromiseParams,
+} from "next-intlayer";
+import { IntlayerServerProvider } from "next-intlayer/server";
 
-const PageContent: FC = () => {
-    const content = useIntlayer("page");
+export const generateMetadata = async ({
+    params,
+}: LocalPromiseParams): Promise<Metadata> => {
+    const { locale } = await params;
+    const pageContent = getIntlayer("page", locale);
 
-    return (
-        <>
-            <p>{content.getStarted.main}</p>
-            <code>{content.getStarted.pageLink}</code>
-        </>
-    );
+    return {
+        title: pageContent.title,
+        description: pageContent.description,
+    };
 };
-
 const Page: NextPageIntlayer = async ({ params }) => {
     const { locale } = await params;
 
     return (
         <IntlayerServerProvider locale={locale}>
-            <IntlayerClientProvider locale={locale}>{locale}</IntlayerClientProvider>
-            <PageContent />
+            <IntlayerClientProvider locale={locale}></IntlayerClientProvider>
+            <Construction />
         </IntlayerServerProvider>
     );
 };
