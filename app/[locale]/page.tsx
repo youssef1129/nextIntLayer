@@ -1,14 +1,13 @@
-import Construction from "@/components/Construction";
 import {
-  getIntlayer,
+    getIntlayer,
 } from "intlayer";
 import type { Metadata } from "next";
 import {
-    IntlayerClientProvider,
-  NextPageIntlayer,
-  type LocalPromiseParams,
+    NextPageIntlayer,
+    type LocalPromiseParams,
 } from "next-intlayer";
-import { IntlayerServerProvider } from "next-intlayer/server";
+import { IntlayerServerProvider, useIntlayer } from "next-intlayer/server";
+import Link from "next/link";
 
 export const generateMetadata = async ({
     params,
@@ -21,13 +20,19 @@ export const generateMetadata = async ({
         description: pageContent.description,
     };
 };
-const Page: NextPageIntlayer = async ({ params }) => {
+
+const LinkComponent = () => {
+    const content = useIntlayer("page");
+    return (
+        <Link href="/coming-soon">{content.title}</Link>
+    );
+}
+const Page: NextPageIntlayer =  async ({ params }) => {
     const { locale } = await params;
 
     return (
         <IntlayerServerProvider locale={locale}>
-            <IntlayerClientProvider locale={locale}></IntlayerClientProvider>
-            <Construction />
+            <LinkComponent />
         </IntlayerServerProvider>
     );
 };

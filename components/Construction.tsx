@@ -3,7 +3,7 @@ import Image from 'next/image'
 const Construction = () => {
     const content = useIntlayer("construction");
     return (
-        <div className='flex flex-col lg:flex-row items-center justify-center min-h-screen p-6 lg:p-24 gap-12 bg-[#272149]'>
+        <div className='flex flex-col lg:flex-row items-center justify-center min-h-screen gap-12 bg-[#272149]'>
             <section className='flex flex-col gap-8 items-start max-w-2xl'>
                 <div className='bg-[#363058] text-[#a199d2] px-4 py-1.5 rounded-full text-sm font-medium'>
                     {content.title}
